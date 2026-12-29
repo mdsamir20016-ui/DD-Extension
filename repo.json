@@ -1,0 +1,62 @@
+{
+  "repoVersion": 2,
+  "repoName": "DEXTA EXTENSIONS",
+  "app": "com.dexta.movie",
+  "updatedAt": "2026-12-29T12:15:00.813Z",
+  "extensions": [
+    {
+      "id": "moviebox",
+      "name": "MovieBox",
+      "version": "2.17",
+      "minAppVersion": 28,
+      "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movieBoxWeb.png",
+      "hasSettings": true,
+      "lang": "en,hi",
+      "type": "movie,series",
+      "author": "kalonjemes2220",
+      "modules": [
+        {
+          "name": "catalog",
+          "path": "providers/moviebox/catalog.js",
+          "sha256": "4a6ceb7104347eff53e89f1905a56588a0cfef354cdb61577546ee8ab9e2a5c6",
+          "sig": "MEUCIAmMXDcUm225iOqorlEeGA+sR4YoqV8jNMlTobCpaHYaAiEA3zmHtBSwRSpTbqPp4tp35cVzGyXIgLdoyyjL0+Pu8p8="
+        },
+        {
+          "name": "posts",
+          "path": "providers/moviebox/posts.js",
+          "sha256": "820b939802ea9c0d8eae95f2b6c6b9bf131ec8dc30bdbe5d17ab7d657d2a8b31",
+          "sig": "MEQCIBgjseFQ11pZILcuIkDLohsGdoICKEs9EBygD4XYyg70AiBFyBEEPfzFndI0UWyfnUUE8oiPn4fNAvyaTn0Qufh9BA=="
+        },
+        {
+          "name": "meta",
+          "path": "providers/moviebox/meta.js",
+          "sha256": "737200a57f57029bef4261c28b4de51d6653e4767c7e59cb8b76a066a5d4a4d4",
+          "sig": "MEUCIQCZoBUicPzqecSCSj6Qmr1ntdhBGacSkaGqIeUCtPOvtAIgKhdCY/c9/FtBm6XL/CU1d6q6VdWdJAuJtQgpRW+P/JE="
+        },
+        {
+          "name": "episodes",
+          "path": "providers/moviebox/episodes.js",
+          "sha256": "7d52731bbd818ba18253b6f5ac7d147cd147c1233fa01fde226ad8217e8690fc",
+          "sig": "MEQCIEfNceTtIpQ0WhraEQY1f0xhhFOJoNJhwQ8g76cSiQT4AiBG8lf41+K0BsURETRKY5AXnmS/ATThbWCvu0wMnLopTQ=="
+        },
+        {
+          "name": "stream",
+          "path": "providers/moviebox/stream.js",
+          "sha256": "35d1a924a7c9b96fc728ae7bcd72cd54c060e88ce8e5af1d7ac65bb6470ce5c0",
+          "sig": "MEUCIQCe5rb3idq3vq0RX7pwY7V666PWRudbFznsA9Ff5ztIDQIgI49h8OZrd7np3qN1UIRJGeQd/MfMwShefUZZ6tjAvFk="
+        },
+        {
+          "name": "settings",
+          "path": "providers/moviebox/settings.js",
+          "sha256": "992ddd2377eb83135df38493bb4887c7f01e8e96a1cdb513fdb9a5ec9b688f05",
+          "sig": "MEUCIQDx4si3wYctgLuCAPSkZ+cfTHq2lf1AdsSleOYTv8zeOwIgYEJFwFifOssGLfjJ7r3gaQx1+YR40v43dkB2i9+CJZU="
+        }
+      ],
+      "vendor": {
+        "path": "vendor/cheerio.js",
+        "sha256": "217a9808fbea39317d10abd25f106eed4df7ff0cef442c0d5f11b48c132ad510",
+        "sig": "MEQCIBjGGVINtg2WVX0MFbaGKYoDrim4QUo20zeUHTxA+UVMAiB3QtZknlX8T/R9WjXIiek8tmMOncHqZQCkTP1fwPKcPQ=="
+      }
+    }
+  ]
+}

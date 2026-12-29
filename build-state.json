@@ -1,0 +1,31 @@
+{
+  "moviebox": {},
+  "providers/moviebox/catalog.js": {
+    "hash": "4a6ceb7104347eff53e89f1905a56588a0cfef354cdb61577546ee8ab9e2a5c6",
+    "version": "2.17"
+  },
+  "providers/moviebox/posts.js": {
+    "hash": "820b939802ea9c0d8eae95f2b6c6b9bf131ec8dc30bdbe5d17ab7d657d2a8b31",
+    "version": "2.17"
+  },
+  "providers/moviebox/meta.js": {
+    "hash": "737200a57f57029bef4261c28b4de51d6653e4767c7e59cb8b76a066a5d4a4d4",
+    "version": "2.17"
+  },
+  "providers/moviebox/episodes.js": {
+    "hash": "7d52731bbd818ba18253b6f5ac7d147cd147c1233fa01fde226ad8217e8690fc",
+    "version": "2.17"
+  },
+  "providers/moviebox/stream.js": {
+    "hash": "35d1a924a7c9b96fc728ae7bcd72cd54c060e88ce8e5af1d7ac65bb6470ce5c0",
+    "version": "2.17"
+  },
+  "providers/moviebox/settings.js": {
+    "hash": "992ddd2377eb83135df38493bb4887c7f01e8e96a1cdb513fdb9a5ec9b688f05",
+    "version": "2.17"
+  },
+  "vendor/cheerio.js": {
+    "hash": "217a9808fbea39317d10abd25f106eed4df7ff0cef442c0d5f11b48c132ad510",
+    "version": "2.17"
+  }
+}
