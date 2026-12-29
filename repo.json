@@ -2,7 +2,7 @@
   "repoVersion": 2,
   "repoName": "DEXTA EXTENSIONS",
   "app": "com.dexta.movie",
-  "updatedAt": "2026-12-29T20:09:15.142Z",
+  "updatedAt": "2026-12-29T20:10:28.149Z",
   "extensions": [
     {
       "id": "moviebox",
@@ -19,43 +19,50 @@
           "name": "catalog",
           "path": "providers/moviebox/catalog.js",
           "sha256": "7220fa3ea94a10f70c4fc1792242cadbc30c41bdd8f4360ffc9376d8af425e96",
-          "sig": "MEQCIAfXVybi5eflDxrlGZCRgNyRLhldyoCIBBiF8YxsMjw6AiAPbuBrqkpKlLLudkJWe38SYUpqKoEDkdGWQMne7BBIyA=="
+          "sig": "MEUCIQCN5LG9RvsJdCOkCrQR5G790BAD28wRAbyp6NM5BH1vNwIgAR+MrUHohTKspnQEpnmUksmTICyt9//qvgcP+val6Ho="
         },
         {
           "name": "posts",
           "path": "providers/moviebox/posts.js",
           "sha256": "11464a0f234d808104452275844b5c3fe231c3d0cf82ae542d6548d2c49d77ce",
-          "sig": "MEYCIQCZlMqq9ariuJRVu0k30KNwVsSkND+Xy7Zr0ag535cs8gIhAKoxavJDRdIerSbo/yNykDnQPN9vvvasHorydQ3KZpSQ"
+          "sig": "MEQCIAMhHCxRe5Zo5BqY+D5czY/f26T9C45GqpGs8x3ouoPhAiBb2qzqTBcxCNQ0Rq+e6J/bootForc+leCDtQU7hrT+jA=="
         },
         {
           "name": "meta",
           "path": "providers/moviebox/meta.js",
           "sha256": "43a928cbdaf70f0ccffa9e9c8544896e4b01cebfd2d5ce9231f3be1965d38441",
-          "sig": "MEUCIQDr8QdhbdlUCgflpLdQvxlJYPjyouLAnfOvqXgxG7ptCAIgeSm5eaWI0kWrzO5UGVOdDOaf+glZdMxk6otRmiSmmMQ="
+          "sig": "MEYCIQDDVh3uxOYC2MtZY/WkXbstavrFYs40uDFCsga8xVfykQIhAOaJVYGFen3HwN6TwVAeyMw7gxw8kxU+sffps6qJO3yL"
         },
         {
           "name": "episodes",
           "path": "providers/moviebox/episodes.js",
           "sha256": "ec232e2b3264e02c63119eccac6164512ae2aef079f614a897dec4634852366e",
-          "sig": "MEQCIF9ChSui/UuuAgpStx8JZ/xkpNUYsv7X2NorudqomibGAiAa1ciMDcmk9zcU8S7sSOzj+tAuL7u54cVDPqDHa1xdUw=="
+          "sig": "MEYCIQDkMqJuavzX9N249HdwpVC5OrBWBYr5UKxY6NlCsgqImgIhAJSP2Xur1ntAubRWZjGKKw8Ror7gspp3E8dPZiDava2T"
         },
         {
           "name": "stream",
           "path": "providers/moviebox/stream.js",
           "sha256": "ac64b2b00b15d36265d22915588040c8d35b6c671d218c356621831caa05e75a",
-          "sig": "MEUCIQDR8TaccOBn5/AxhAblCXeprAdULrs1q4urgVPxiPohCwIgJXUX6q7ZNUjuSu3SeyAsRcViA3gCRHV3v1WFHX1hmhM="
+          "sig": "MEQCIDbiJsRP/uvmKRWiBSlvWWLqEu+CjcM5jaX1YWjegbbzAiBA9vRO7tBuXM2RrbyeOvOFXSFrez5+P9s0xvhTQTK1Lw=="
         },
         {
           "name": "settings",
           "path": "providers/moviebox/settings.js",
           "sha256": "7ba054174d8eebbd79eb72a47385b61315db5d26ab089d4be32e78f4291d3eeb",
-          "sig": "MEUCICjzWNSd+m8dkk1QWzoR0iQzS17I//TyvTTWQh11CZJtAiEAxA1A1f0sEjEqyOhjBFVo9/99xnn6MjCsFQ27NJZFmVU="
+          "sig": "MEYCIQCkZmqqzYsqaiJNuSv1XrujFdwZ2iqgapM1zAiQXzFjdQIhAKri+w1Hw/uBbrBMLzOMcKpinD6m5inbNNuguQFpjp5D"
         }
       ],
       "vendor": {
         "path": "vendor/cheerio.js",
         "sha256": "217a9808fbea39317d10abd25f106eed4df7ff0cef442c0d5f11b48c132ad510",
-        "sig": "MEUCIQDI07rIxOUTUMbQgdU097TngyBshOGDVTJ7e0Sc1yhPDgIgcA15m/NrA+2/IgB5TzpTDTvauBTlMq03T+TFyIJ3D6s="
+        "sig": "MEQCIBTNpZPVdhdfMq42SBs0tdaghGBXjRmfBiQkTsPHpBiPAiAUZoSU8jpcBAoVTbTcxseefKXWJEPiUy6bOIheLR0Stg=="
+      },
+      "test": {
+        "status": "working",
+        "checkedAt": "2026-12-29T19:39:33.333Z",
+        "durationMs": 4063,
+        "failedStage": null,
+        "note": null
       }
     },
     {
@@ -73,43 +80,50 @@
           "name": "catalog",
           "path": "providers/movies4u/catalog.js",
           "sha256": "7d971fb93f3b5f1b226ba83a1fa3cbfcb99ce0e54ddd24c8ba2419ce0d70df45",
-          "sig": "MEUCIEzk1mK80jFgU2vYt49uSM1HZgSr6bRKnq3kELmJiCJGAiEApKadToOZeeVAXlaTW85hV+fFLS+G2mLGsmxLA7btxMQ="
+          "sig": "MEYCIQCAm29ZD8hDsjUCUFNuAh4ZbVg6ErsH9+ctWIEHYsOYjwIhAPz+En4rY2jwK7X/IKzVN4ToxFSk4SDEnsseDqYX+Ud3"
         },
         {
           "name": "posts",
           "path": "providers/movies4u/posts.js",
           "sha256": "70eece790ca22c6e9bb71171ccd5804738fd12dd88dc3ceee8489b063fd12332",
-          "sig": "MEUCIEcTOKDs6wNgWqb9YseOMFLcWN1e9HAwj9Wyhi5qwmaUAiEAmfGNXaaIYIEVq2RR8M1IkQOr6sKLhgsmSfvoSOallNE="
+          "sig": "MEQCIGBo4BwSdQAFd4ljJktiwiI6urUhKYctQ49ScWwAaASPAiByRKrCZCZJtUAYqwHd325yjWfUtfQHfphphxFnNZ/7cw=="
         },
         {
           "name": "meta",
           "path": "providers/movies4u/meta.js",
           "sha256": "50b956f6021c10cdfc070d5c1fdd7a5177cc393e83a7a4a570de320f8abf396d",
-          "sig": "MEQCIEiHXPg6+IKIW1wswLNQ2315RHq2nnNxXKcpYwWZvOZ0AiAt2ux0/Q06eI3u6Xm1hRrlt+gCjzvRECQNui29fMPWjQ=="
+          "sig": "MEUCIAYF8GWYYLCMrXOXC8Dnnns7gx+g6UrqDMoWgBX7qaQHAiEA/7psZNHfvg5yn6R/yVp2Zddo8AYFp/SSPbJafZCOS/k="
         },
         {
           "name": "episodes",
           "path": "providers/movies4u/episodes.js",
           "sha256": "a0bd161a680746a388dd7bf97f7d8755a76e9cb19be204d036100de3c8cfb9cc",
-          "sig": "MEUCIQDCRqwdrSj94sS9ChOngYlcYZJWqvsjJnvLVHI/ijEV4QIgQGshpJyANtoLDVtCLXJ9vpGxyhqxDZfK1ylsHPknqWc="
+          "sig": "MEYCIQCCsScCO+qU2um9R0Rd4zt/Zw62X+Kqm5Zk3ID3GjDAvAIhAN7zjwNkLYYhpwxodbj7cjFIqAztMWOH1qUuI9B/alfz"
         },
         {
           "name": "stream",
           "path": "providers/movies4u/stream.js",
           "sha256": "09e2e682b0c735023fb3c55bbc7f8721d9d21eee6fbdd3a6fc17c1934572e6f1",
-          "sig": "MEYCIQCeqFwt/6eq1PSvj2QKLfBYgCfxM933Dq/L3CjMudv9TQIhANG8PD/+wHYa9psHXzg3BR5yJauaUkMyBTuvkuH0W7lQ"
+          "sig": "MEYCIQCrWxl96+RPgVqMWy/VPcW5uciFuDT6jTa/sSGpucuKGQIhAOWs0VxFsVJkmtfb376Dq9IVQHLcp8PwToNXxJgXh5wM"
         },
         {
           "name": "settings",
           "path": "providers/movies4u/settings.js",
           "sha256": "faf31065451d29ed95cdf73c7ed7de2b062de54ba492e9277c53faae70281c01",
-          "sig": "MEQCIAdGcEBSrEMhLBsRnNJdDJKM0rmX9GXAqG+0oKXx6wRJAiBexSKycJiooEmve1NH+HxyPf2b38WlZVc+jaY1//+KjA=="
+          "sig": "MEUCIFQnP2jTHnZjqoW5g8o1VmhM8rnm/qk5yPqBstzVTS/UAiEA8+Fo5u0uQkO0ir2frdbOIftejLgxbVtA5cMzK/5tmpY="
         }
       ],
       "vendor": {
         "path": "vendor/cheerio.js",
         "sha256": "217a9808fbea39317d10abd25f106eed4df7ff0cef442c0d5f11b48c132ad510",
-        "sig": "MEQCIDGuamk5m3/xmrVw6OfYCy/Z+NkBn9FLLsk3Hp9aHYfQAiBCb/jrNNyyez0QVvnHq63dHToSfk39mbW5lLK+MtGT7Q=="
+        "sig": "MEUCIQCzcJuzdaBx3lsPHN+7JjmXoCubm4pVEu9DLNd1biDAxAIge+hwbgg1afYvAuH4PU+1780s2/ZJp4TQPwNCnJ7iLkM="
+      },
+      "test": {
+        "status": "degraded",
+        "checkedAt": "2026-12-29T19:39:37.396Z",
+        "durationMs": 3386,
+        "failedStage": "streams",
+        "note": "WAF/Cloudflare চ্যালেঞ্জ — অ্যাপে openWebView দিয়ে সমাধান হয়"
       }
     }
   ]
