@@ -1,0 +1,53 @@
+# ============================================================================
+# DEXTA EXTENSIONS — AUTO BUILD
+#
+# এই workflow-টাই আপনার "auto yml": providers/ ফোল্ডারে কোনো ফাইল এডিট করে
+# push করলে (যেমন: ভাঙা API ঠিক করা) এটা নিজে থেকেই —
+#   1. বদলে যাওয়া এক্সটেনশনের version auto-bump করে
+#   2. প্রতিটা ফাইলের sha256 হিসাব করে
+#   3. আপনার SECRET private key দিয়ে প্রতিটা ফাইল sign করে
+#   4. repo.json নতুন করে লিখে এই রিপোতেই commit করে
+#
+# অ্যাপ প্রতি স্টার্টে repo.json-এর raw link (একই রিপো) পড়ে — নতুন version
+# দেখলে এক্সটেনশন নিজে থেকেই ডাউনলোড + verify + reload করে। APK লাগে না।
+#
+# ★ একবারই সেটআপ: এই রিপোর Settings > Secrets and variables > Actions এ
+#   গিয়ে "DEXTA_SIGN_KEY" নামে Secret যোগ করুন — মান হবে dexta-sign-key.pem
+#   ফাইলের পুরো কনটেন্ট (BEGIN লাইন সহ)।
+# ============================================================================
+name: build-extensions
+
+on:
+  push:
+    paths:
+      - "providers/**"
+      - "vendor/**"
+      - "scripts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate + hash + sign + regenerate repo.json
+        env:
+          DEXTA_SIGN_KEY: ${{ secrets.DEXTA_SIGN_KEY }}
+        run: node scripts/build.mjs
+
+      - name: Commit repo.json
+        run: |
+          git config user.name "dexta-extensions-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "build: repo.json রিজেনারেট (auto bump + sign)" && git push)
