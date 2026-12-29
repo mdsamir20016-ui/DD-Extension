@@ -1,13 +1,17 @@
 {
   "id": "moviebox",
   "name": "MovieBox",
-  "version": "2.17",
+  "version": "2.18",
   "minAppVersion": 28,
-  "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movieBoxWeb.png",
+  "icon": "https://cdn.jsdelivr.net/gh/mdsamir20016-ui/DD-Extension@main/assets/moviebox.png",
   "hasSettings": true,
   "lang": "en,hi",
   "type": "movie,series",
   "author": "kalonjemes2220",
+  "upstream": {
+    "repo": "Zenda-Cross/vega-providers",
+    "provider": "movieBoxWeb"
+  },
   "modules": [
     "catalog",
     "posts",
