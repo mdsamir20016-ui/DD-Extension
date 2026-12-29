@@ -3,11 +3,26 @@
   "name": "Movies4U",
   "version": "1.35",
   "minAppVersion": 28,
-  "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movies4u.png",
+  "icon": "https://cdn.jsdelivr.net/gh/mdsamir20016-ui/DD-Extension@main/assets/movies4u.png",
   "hasSettings": true,
   "lang": "en",
   "type": "movie,series",
   "author": "Zenda-Cross (vega-providers) via DD-Extension",
+  "upstream": {
+    "repo": "Zenda-Cross/vega-providers",
+    "provider": "movies4u",
+    "localReplacements": [
+      {
+        "why": "ডোমেইন লিস্ট এখন আমাদের নিজের রিপো — Vega-র urls.json এর উপর নির্ভরতা শেষ (তারা ডোমেইন বদলালেও আমরা নিজে ঠিক করতে পারব)",
+        "from": "https://raw.githubusercontent.com/Zenda-Cross/vega-providers/refs/heads/main/urls.json",
+        "to": "https://raw.githubusercontent.com/mdsamir20016-ui/DD-Extension/refs/heads/main/urls.json",
+        "modules": [
+          "posts",
+          "meta"
+        ]
+      }
+    ]
+  },
   "modules": [
     "catalog",
     "posts",
