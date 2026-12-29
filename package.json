@@ -1,0 +1,20 @@
+{
+  "name": "dexta-extensions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DEXTA MOVIE (com.dexta.movie) এর signed provider extensions — build + test + URL check",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/test-providers.js",
+    "test:one": "node tests/test-providers.js --provider",
+    "test:verbose": "node tests/test-providers.js --verbose",
+    "check:urls": "node .github/scripts/url-checker.js",
+    "sync:vega": "node scripts/sync-vega.mjs",
+    "sync:check": "node scripts/sync-vega.mjs --check",
+    "merge:health": "node scripts/merge-health.mjs health-parts",
+    "verify": "npm run test && npm run check:urls"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

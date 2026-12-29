@@ -1,0 +1,23 @@
+{
+  "_readme": "প্রতিটা এক্সটেনশনের মূল ডোমেইন (শুধু DEXTA MOVIE-র নিজের)। .github/scripts/url-checker.js রোজ এগুলো চেক করে — ডোমেইন সরলে এখানে ও প্রোভাইডার কোডে নতুন ঠিকানা বসিয়ে দেয়, তারপর build.mjs নতুন version দিয়ে সাইন করে।",
+  "moviebox": {
+    "name": "MovieBox",
+    "url": "https://officialmoviebox.com",
+    "probe": "/",
+    "hosts": [
+      "officialmoviebox.com"
+    ]
+  },
+  "movies4u": {
+    "name": "Movies4U",
+    "url": "https://movies4u.fan",
+    "probe": "/",
+    "hosts": [
+      "movies4u.fan",
+      "mdrive.mom",
+      "vcloud.my",
+      "pixeldrain.dev",
+      "gofile.io"
+    ]
+  }
+}

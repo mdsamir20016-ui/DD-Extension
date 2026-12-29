@@ -1,0 +1,5 @@
+.test-cache/
+health-parts/
+checker_output.log
+updated_providers.txt
+discord-message.json

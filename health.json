@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-29T19:39:40.784Z",
+  "providers": {
+    "moviebox": {
+      "id": "moviebox",
+      "name": "MovieBox",
+      "version": "2.18",
+      "status": "working",
+      "checkedAt": "2026-12-29T19:39:33.333Z",
+      "durationMs": 4063,
+      "failedStage": null,
+      "error": null,
+      "errorKind": null,
+      "degradedNote": null,
+      "warnings": [],
+      "stages": [
+        {
+          "name": "runtime",
+          "ok": true,
+          "ms": 59,
+          "detail": "6 মডিউল"
+        },
+        {
+          "name": "settings",
+          "ok": true,
+          "ms": 1,
+          "attempts": 1,
+          "detail": "3 আইটেম"
+        },
+        {
+          "name": "catalog",
+          "ok": true,
+          "ms": 0,
+          "attempts": 1,
+          "detail": "3 ফিল্টার"
+        },
+        {
+          "name": "posts",
+          "ok": true,
+          "ms": 995,
+          "attempts": 1,
+          "detail": "18 পোস্ট (18 বৈধ)"
+        },
+        {
+          "name": "search",
+          "ok": true,
+          "ms": 723,
+          "attempts": 1,
+          "detail": "15 ফলাফল"
+        },
+        {
+          "name": "meta",
+          "ok": true,
+          "ms": 872,
+          "attempts": 1,
+          "detail": "\"Stranger Things S1-S5\" · 0 direct · 18 season"
+        },
+        {
+          "name": "episodes",
+          "ok": true,
+          "ms": 1,
+          "attempts": 1,
+          "detail": "42 এপিসোড"
+        },
+        {
+          "name": "streams",
+          "ok": true,
+          "ms": 1408,
+          "attempts": 1,
+          "detail": "4 স্ট্রিম (480/1080/2160)"
+        }
+      ],
+      "samples": {
+        "filter": "/",
+        "post": {
+          "title": "Stranger Things",
+          "link": "/moviesDetail/stranger-things-wsymkZvcaU5"
+        },
+        "meta": {
+          "title": "Stranger Things S1-S5",
+          "type": "series"
+        },
+        "episode": "S01 E01",
+        "playback": {
+          "type": "series",
+          "episode": "S01 E01"
+        },
+        "streams": [
+          {
+            "server": "Original Audio 480",
+            "type": "mp4",
+            "quality": "480"
+          },
+          {
+            "server": "Original Audio 1080",
+            "type": "mp4",
+            "quality": "1080"
+          },
+          {
+            "server": "Original Audio 2160",
+            "type": "mp4",
+            "quality": "2160"
+          },
+          {
+            "server": "Original Audio 1080,720,480",
+            "type": "mpd",
+            "quality": "1080"
+          }
+        ]
+      },
+      "hosts": {
+        "officialmoviebox.com": 7
+      }
+    },
+    "movies4u": {
+      "id": "movies4u",
+      "name": "Movies4U",
+      "version": "1.35",
+      "status": "degraded",
+      "checkedAt": "2026-12-29T19:39:37.396Z",
+      "durationMs": 3386,
+      "failedStage": "streams",
+      "error": "Movies4u stream failed: HubCloud extract https://vcloud.my/f5nkb8axkscjuxa failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+      "errorKind": "blocked",
+      "degradedNote": "WAF/Cloudflare চ্যালেঞ্জ — অ্যাপে openWebView দিয়ে সমাধান হয়",
+      "warnings": [],
+      "stages": [
+        {
+          "name": "runtime",
+          "ok": true,
+          "ms": 16,
+          "detail": "6 মডিউল"
+        },
+        {
+          "name": "settings",
+          "ok": true,
+          "ms": 0,
+          "attempts": 1,
+          "detail": "3 আইটেম"
+        },
+        {
+          "name": "catalog",
+          "ok": true,
+          "ms": 0,
+          "attempts": 1,
+          "detail": "2 ফিল্টার"
+        },
+        {
+          "name": "posts",
+          "ok": true,
+          "ms": 1047,
+          "attempts": 1,
+          "detail": "31 পোস্ট (31 বৈধ)"
+        },
+        {
+          "name": "search",
+          "ok": true,
+          "ms": 334,
+          "attempts": 1,
+          "detail": "11 ফলাফল"
+        },
+        {
+          "name": "meta",
+          "ok": true,
+          "ms": 303,
+          "attempts": 1,
+          "detail": "\"King\" · 5 direct · 0 season"
+        },
+        {
+          "name": "streams",
+          "ok": false,
+          "ms": 981,
+          "attempts": 1,
+          "detail": "Movies4u stream failed: HubCloud extract https://vcloud.my/boetcdtqwvqdqeq failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+          "issues": [
+            "Movies4u stream failed: HubCloud extract https://vcloud.my/boetcdtqwvqdqeq failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই"
+          ]
+        },
+        {
+          "name": "streams#2",
+          "ok": false,
+          "ms": 369,
+          "attempts": 1,
+          "detail": "Movies4u stream failed: HubCloud extract https://vcloud.my/d8smnd8ixmxmmfj failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+          "issues": [
+            "Movies4u stream failed: HubCloud extract https://vcloud.my/d8smnd8ixmxmmfj failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই"
+          ]
+        },
+        {
+          "name": "streams#3",
+          "ok": false,
+          "ms": 333,
+          "attempts": 1,
+          "detail": "Movies4u stream failed: HubCloud extract https://vcloud.my/f5nkb8axkscjuxa failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+          "issues": [
+            "Movies4u stream failed: HubCloud extract https://vcloud.my/f5nkb8axkscjuxa failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই"
+          ]
+        }
+      ],
+      "samples": {
+        "filter": "",
+        "post": {
+          "title": "King (2026) V2-HQ",
+          "link": "/king-2026-hindi-hq-hdtc-480p-720p-1080p/"
+        },
+        "meta": {
+          "title": "King",
+          "type": "movie"
+        }
+      },
+      "hosts": {
+        "movies4u.fan": 3,
+        "mdrive.mom": 3,
+        "vcloud.my": 3
+      }
+    }
+  }
+}
