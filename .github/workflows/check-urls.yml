@@ -1,0 +1,91 @@
+# ============================================================================
+# DEXTA EXTENSIONS — CHECK URLS (Vega-র check-urls.yml এর সমতুল্য)
+#
+# প্রোভাইডারের ডোমেইন তো প্রায়ই বদলায় (officialmoviebox.com ঠিক আছে, কিন্তু
+# movies4u.fly → movies4u.fan হয়ে গেছে)। এই workflow:
+#   1. urls.json এর প্রতিটা ডোমেইন চেক করে (রিডাইরেক্ট ফলো করে)
+#   2. ডোমেইন সরলে urls.json + প্রোভাইডার কোড দুটোই আপডেট করে
+#   3. URL-STATUS.md রিপোর্ট লেখে
+#   4. কমিট করে → providers/ বদলালে build.yml নিজেই নতুন version + signature দেয়
+# ============================================================================
+name: Check Provider URLs
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "urls.json"
+      - ".github/scripts/url-checker.js"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-urls
+  cancel-in-progress: false
+
+jobs:
+  check-urls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: ডোমেইন চেক (রিডাইরেক্ট + কোড প্যাচ)
+        id: check
+        run: |
+          set -o pipefail
+          node .github/scripts/url-checker.js 2>&1 | tee checker_output.log
+          if grep -q "### UPDATED_PROVIDERS_START ###" checker_output.log; then
+            sed -n '/### UPDATED_PROVIDERS_START ###/,/### UPDATED_PROVIDERS_END ###/p' checker_output.log \
+              | grep -v "###" | grep -v "কোড প্যাচ" > updated_providers.txt || true
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: কমিট (urls.json + প্যাচ করা প্রোভাইডার + রিপোর্ট)
+        id: commit
+        run: |
+          git config user.name "dexta-extensions-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git add urls.json URL-STATUS.md providers
+          if git diff --cached --quiet; then
+            echo "নতুন ডোমেইন নেই"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "fix(urls): ডোমেইন অটো-আপডেট [skip ci]"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Discord নোটিফিকেশন (ঐচ্ছিক)
+        if: steps.commit.outputs.changed == 'true' && hashFiles('updated_providers.txt') != ''
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          if [ -z "$DISCORD_WEBHOOK" ]; then
+            echo "DISCORD_WEBHOOK নেই — নোটিফিকেশন বাদ"
+            exit 0
+          fi
+          COUNT=$(wc -l < updated_providers.txt)
+          jq -n --arg count "$COUNT" --rawfile providers updated_providers.txt '
+            {
+              embeds: [{
+                title: ("Provider URL আপডেট (" + $count + ")"),
+                color: 3066993,
+                fields: ($providers | split("\n") | map(select(length > 0)) | map(split("|") | {
+                  name: .[0],
+                  value: ("**পুরনো:** <" + .[1] + ">\n**নতুন:** <" + .[2] + ">"),
+                  inline: false
+                }))
+              }]
+            }' > discord-message.json
+          curl --fail-with-body --silent --show-error \
+            -H "Content-Type: application/json" -d @discord-message.json "$DISCORD_WEBHOOK"

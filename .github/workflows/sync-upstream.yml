@@ -1,0 +1,69 @@
+# ============================================================================
+# DEXTA EXTENSIONS — PROVIDER SOURCE SYNC (শুধু হাতে, ঐচ্ছিক)
+#
+# ⚠️ এটা DEXTA-র নিজস্ব রিপো — এখানে কোনো তৃতীয় পক্ষের রিপো থেকে নিজে থেকে
+# কিছু আসে না। এই workflow শুধু তখনই চলে যখন আপনি নিজে Actions থেকে
+# "Run workflow" চাপবেন।
+#
+# কী করে: providers/<id>/provider.json এর "upstream" ব্লক দেখে সেই সোর্সের
+# নতুন বিল্ড নামায় (যেমন কোনো সাইটের HTML বদলে গেলে ওই সোর্সে ফিক্স এলে),
+# তারপর আমাদের লোকাল প্যাচ (urls.json ঠিকানা ইত্যাদি) রিপ্লে করে কমিট করে →
+# build.yml নতুন version + signature দিয়ে repo.json লেখে।
+#
+# রানটাইমে কোনো সম্পর্ক নেই: অ্যাপের এক্সটেনশন শুধু এই রিপোর ফাইল পড়ে,
+# আর প্রোভাইডার কোড কোথাও বাইরের urls.json/manifest খোঁজে না।
+# ============================================================================
+name: Sync Provider Source (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "শুধু একটা প্রোভাইডার id (খালি = সব)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: নতুন কিছু আছে কি?
+        id: check
+        run: |
+          set +e
+          node scripts/sync-vega.mjs --check ${{ github.event.inputs.provider }}
+          CODE=$?
+          set -e
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          if [ "$CODE" = "2" ]; then
+            echo "নতুন বিল্ড আছে"
+          else
+            echo "আগেই সর্বশেষ"
+          fi
+
+      - name: সিঙ্ক করো
+        if: steps.check.outputs.code == '2'
+        run: node scripts/sync-vega.mjs ${{ github.event.inputs.provider }}
+
+      - name: কমিট
+        if: steps.check.outputs.code == '2'
+        run: |
+          git config user.name "dexta-extensions-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git add providers
+          git diff --cached --quiet && echo "পরিবর্তন নেই" && exit 0
+          git commit -m "chore(sync): Vega থেকে নতুন প্রোভাইডার বিল্ড [skip ci]"
+          git push

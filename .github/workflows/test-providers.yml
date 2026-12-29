@@ -1,0 +1,131 @@
+# ============================================================================
+# DEXTA EXTENSIONS — PROVIDER TEST (Vega-র test-providers.yml এর সমতুল্য)
+#
+# কী করে:
+#   1. প্রতিটা এক্সটেনশনের জন্য আলাদা জব (matrix) — একটা ভাঙলেও বাকিগুলো টেস্ট হয়
+#   2. আসল সাইটে গিয়ে পুরো চেইন চালায়:
+#        catalog → posts → search → meta → episodes → stream
+#   3. ফলাফল health.json + PROVIDER-STATUS.md এ কমিট করে
+#      (অ্যাপ repo.json দিয়ে এই স্টেটাস পড়ে "Working / Failed" দেখাতে পারে)
+#
+# কখন চলে: প্রতিদিন রাত ১২টা UTC, providers/ বদলালে push-এ, আর হাতে চালানো যায়
+# ============================================================================
+name: Test Providers
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  push:
+    paths:
+      - "providers/**"
+      - "tests/**"
+      - "vendor/**"
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "শুধু একটা প্রোভাইডার (খালি = সব)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: test-providers
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------- matrix
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: set
+        run: |
+          if [ -n "${{ github.event.inputs.provider }}" ]; then
+            IDS='["${{ github.event.inputs.provider }}"]'
+          else
+            IDS=$(node -e '
+              const fs=require("fs");
+              console.log(JSON.stringify(
+                fs.readdirSync("providers",{withFileTypes:true})
+                  .filter(d=>d.isDirectory() && fs.existsSync(`providers/${d.name}/provider.json`))
+                  .map(d=>d.name)
+              ));
+            ')
+          fi
+          echo "matrix={\"provider\":$IDS}" >> "$GITHUB_OUTPUT"
+          echo "টেস্ট হবে: $IDS"
+
+  test:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.list.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # কোনো npm dependency নেই — শুধু Node আর global fetch
+      - name: Test ${{ matrix.provider }}
+        run: node tests/test-providers.js --provider=${{ matrix.provider }} --verbose
+
+      - name: ফলাফল সংরক্ষণ
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-${{ matrix.provider }}
+          path: health.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  # ---------------------------------------------------------------- merge
+  report:
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: সব ফল ডাউনলোড
+        uses: actions/download-artifact@v4
+        with:
+          path: health-parts
+          pattern: health-*
+
+      - name: health.json + PROVIDER-STATUS.md জোড়া দাও
+        run: node scripts/merge-health.mjs health-parts
+
+      - name: কমিট
+        run: |
+          git config user.name "dexta-extensions-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git add health.json PROVIDER-STATUS.md
+          if git diff --cached --quiet; then
+            echo "কোনো পরিবর্তন নেই"
+            exit 0
+          fi
+          git commit -m "test: প্রোভাইডার স্টেটাস আপডেট [skip ci]"
+          git push
+
+      - name: সারসংক্ষেপ
+        run: |
+          node -e '
+            const h=require("./health.json");
+            for (const p of Object.values(h.providers)) {
+              const icon = p.status==="working"?"✅":p.status==="degraded"?"⚠️":"❌";
+              console.log(`${icon} ${p.id} v${p.version} — ${p.status}`);
+            }
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
