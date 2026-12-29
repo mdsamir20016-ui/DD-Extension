@@ -2,7 +2,7 @@
 <!-- .github/workflows/test-providers.yml → tests/test-providers.js -->
 # Provider status
 
-**✅ 1 working · ⚠️ 1 degraded**
+**✅ 2 working**
 
 প্রতিদিন GitHub Actions আসল সাইটে গিয়ে প্রতিটা এক্সটেনশনের পুরো চেইন চালায়:
 `catalog → posts → meta → episodes → stream` (+ `search`)।
@@ -10,7 +10,7 @@
 | | Provider | Version | Status | Stages | Time | Last check |
 |---|---|---|---|---|---|---|
 | ✅ | **MovieBox** | 2.18 | working | runtime → settings → catalog → posts → search → meta → episodes → streams | 4.1s | 2026-12-29 19:39 UTC |
-| ⚠️ | **Movies4U** | 1.35 | degraded | WAF/Cloudflare চ্যালেঞ্জ — অ্যাপে openWebView দিয়ে সমাধান হয় | 3.4s | 2026-12-29 19:39 UTC |
+| ✅ | **Movies4U** | 1.36 | working | runtime → settings → catalog → posts → search → meta → streams | 3.8s | 2026-12-29 20:19 UTC |
 
 ### Status মানে কী
 
@@ -20,4 +20,4 @@
 | ⚠️ degraded | ব্রাউজ/মেটা ঠিক, সার্চ বা প্লেব্যাক আংশিক | যেটা ভাঙা সেটায় বিল্ট-ইন ক্লায়েন্ট ফলব্যাক |
 | ❌ failed | কোনো ধাপেই কাজ করছে না | বিল্ট-ইন ক্লায়েন্ট (এক্সটেনশন নিষ্ক্রিয়) |
 
-সর্বশেষ আপডেট: 2026-12-29T20:18:50.862Z
+সর্বশেষ আপডেট: 2026-12-29T20:19:40.364Z
