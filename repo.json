@@ -2,7 +2,7 @@
   "repoVersion": 2,
   "repoName": "DEXTA EXTENSIONS",
   "app": "com.dexta.movie",
-  "updatedAt": "2026-12-29T20:08:11.715Z",
+  "updatedAt": "2026-12-29T20:09:15.142Z",
   "extensions": [
     {
       "id": "moviebox",
@@ -19,51 +19,51 @@
           "name": "catalog",
           "path": "providers/moviebox/catalog.js",
           "sha256": "7220fa3ea94a10f70c4fc1792242cadbc30c41bdd8f4360ffc9376d8af425e96",
-          "sig": "MEUCIQCN1PnvAnNKMxoUYunON21Wj4GwJFTPh00K/87vGQnNJwIgarTGI98FFPFEomrl3WHp/eo7isJBJhRx7rn5eJue5jw="
+          "sig": "MEQCIAfXVybi5eflDxrlGZCRgNyRLhldyoCIBBiF8YxsMjw6AiAPbuBrqkpKlLLudkJWe38SYUpqKoEDkdGWQMne7BBIyA=="
         },
         {
           "name": "posts",
           "path": "providers/moviebox/posts.js",
           "sha256": "11464a0f234d808104452275844b5c3fe231c3d0cf82ae542d6548d2c49d77ce",
-          "sig": "MEUCIQCXhOXHJ2G40YvOckxTYX0jU4ofUVeRzbsUg5gpLWLGlAIgN0xxv4FgYf/esB4Wt6fMI0aorqOgjbqLF4XLQMdmSos="
+          "sig": "MEYCIQCZlMqq9ariuJRVu0k30KNwVsSkND+Xy7Zr0ag535cs8gIhAKoxavJDRdIerSbo/yNykDnQPN9vvvasHorydQ3KZpSQ"
         },
         {
           "name": "meta",
           "path": "providers/moviebox/meta.js",
           "sha256": "43a928cbdaf70f0ccffa9e9c8544896e4b01cebfd2d5ce9231f3be1965d38441",
-          "sig": "MEUCICWB0l0jeKj7p5OAHNC+bmta0dzpoIEZBCiPxZS7ZlQjAiEAiae4CCPClXnrobU16rZl1nZggdxKWJzW+wdzGPip5cY="
+          "sig": "MEUCIQDr8QdhbdlUCgflpLdQvxlJYPjyouLAnfOvqXgxG7ptCAIgeSm5eaWI0kWrzO5UGVOdDOaf+glZdMxk6otRmiSmmMQ="
         },
         {
           "name": "episodes",
           "path": "providers/moviebox/episodes.js",
           "sha256": "ec232e2b3264e02c63119eccac6164512ae2aef079f614a897dec4634852366e",
-          "sig": "MEYCIQDjYHoGZ1dGfxGoDmRQtX5Azvk5P0z3RtQWwn8mvwO8dAIhAJFYZWKMKzem6tdj7DFWvxoikT9QAfviCYLtk2A/8xn5"
+          "sig": "MEQCIF9ChSui/UuuAgpStx8JZ/xkpNUYsv7X2NorudqomibGAiAa1ciMDcmk9zcU8S7sSOzj+tAuL7u54cVDPqDHa1xdUw=="
         },
         {
           "name": "stream",
           "path": "providers/moviebox/stream.js",
           "sha256": "ac64b2b00b15d36265d22915588040c8d35b6c671d218c356621831caa05e75a",
-          "sig": "MEUCIQDXVQeqoT64I4yQXT339YYAPqTyE8Ep7CSUNLeZMRgwGgIgdhiNpMOToQVTB8KKCa2qYLdyiEsnJnI4DvnDNnCwI0M="
+          "sig": "MEUCIQDR8TaccOBn5/AxhAblCXeprAdULrs1q4urgVPxiPohCwIgJXUX6q7ZNUjuSu3SeyAsRcViA3gCRHV3v1WFHX1hmhM="
         },
         {
           "name": "settings",
           "path": "providers/moviebox/settings.js",
           "sha256": "7ba054174d8eebbd79eb72a47385b61315db5d26ab089d4be32e78f4291d3eeb",
-          "sig": "MEUCIANeAcdAqPjdZbBG32ITBIwSha9BkkmqNNoMyDo7VbxmAiEAn84IkY5ytQn1LebUq6mvJ5Ru4KpcSrnIXFZTGvJmmWg="
+          "sig": "MEUCICjzWNSd+m8dkk1QWzoR0iQzS17I//TyvTTWQh11CZJtAiEAxA1A1f0sEjEqyOhjBFVo9/99xnn6MjCsFQ27NJZFmVU="
         }
       ],
       "vendor": {
         "path": "vendor/cheerio.js",
         "sha256": "217a9808fbea39317d10abd25f106eed4df7ff0cef442c0d5f11b48c132ad510",
-        "sig": "MEUCIAEkv9EXq725Voew0y0V4v1tqS1DPnVCsoC/WRqeAlSGAiEA0Zfw+9sMyPCfxK4grhVH4YnZrjP6tD/ipuzmk7e8LzA="
+        "sig": "MEUCIQDI07rIxOUTUMbQgdU097TngyBshOGDVTJ7e0Sc1yhPDgIgcA15m/NrA+2/IgB5TzpTDTvauBTlMq03T+TFyIJ3D6s="
       }
     },
     {
       "id": "movies4u",
       "name": "Movies4U",
-      "version": "1.35",
+      "version": "1.36",
       "minAppVersion": 28,
-      "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movies4u.png",
+      "icon": "https://cdn.jsdelivr.net/gh/mdsamir20016-ui/DD-Extension@main/assets/movies4u.png",
       "hasSettings": true,
       "lang": "en",
       "type": "movie,series",
@@ -72,44 +72,44 @@
         {
           "name": "catalog",
           "path": "providers/movies4u/catalog.js",
-          "sha256": "d56e9630bf3d1d4139b0bcb4b58af50c83a30b4d35719c33e697e31fa52f0d74",
-          "sig": "MEYCIQD4DjSg/Jec1jRBLYOSvl63J4VdKO0dTZIH0FomnG4AbQIhAOkJeXo7VxPDbFx8fwWSGVjqgayU3IrbM1QYli+X+qEY"
+          "sha256": "7d971fb93f3b5f1b226ba83a1fa3cbfcb99ce0e54ddd24c8ba2419ce0d70df45",
+          "sig": "MEUCIEzk1mK80jFgU2vYt49uSM1HZgSr6bRKnq3kELmJiCJGAiEApKadToOZeeVAXlaTW85hV+fFLS+G2mLGsmxLA7btxMQ="
         },
         {
           "name": "posts",
           "path": "providers/movies4u/posts.js",
-          "sha256": "6fbba9a897604729ff9bb97233b192f23a924883e83ca8b52f0f535fa5696bd9",
-          "sig": "MEQCICtIW4Yrr4/mDkDtbTaX/1CNdVGeAcGLnecw1DSQt2VvAiBon5BTFfhI/ps2/dE3MZ0ziKFV4PkLZNPOTxFCLVFWcg=="
+          "sha256": "70eece790ca22c6e9bb71171ccd5804738fd12dd88dc3ceee8489b063fd12332",
+          "sig": "MEUCIEcTOKDs6wNgWqb9YseOMFLcWN1e9HAwj9Wyhi5qwmaUAiEAmfGNXaaIYIEVq2RR8M1IkQOr6sKLhgsmSfvoSOallNE="
         },
         {
           "name": "meta",
           "path": "providers/movies4u/meta.js",
-          "sha256": "537d44445ba8897b0bf81aeeafb90d59222d4eb78f536f00415554757b653da2",
-          "sig": "MEUCIQDU0od9/uc2M+hUIQzW/T+7CWeBDy6Jwh3wTDOOgUuP3AIgfHEEH4tpzmZ99lMqoDtL9j2+K86OEg48/AvuZk3p3H0="
+          "sha256": "50b956f6021c10cdfc070d5c1fdd7a5177cc393e83a7a4a570de320f8abf396d",
+          "sig": "MEQCIEiHXPg6+IKIW1wswLNQ2315RHq2nnNxXKcpYwWZvOZ0AiAt2ux0/Q06eI3u6Xm1hRrlt+gCjzvRECQNui29fMPWjQ=="
         },
         {
           "name": "episodes",
           "path": "providers/movies4u/episodes.js",
           "sha256": "a0bd161a680746a388dd7bf97f7d8755a76e9cb19be204d036100de3c8cfb9cc",
-          "sig": "MEQCICHVke1rEHOPjI/n+gnGYAr2DE8Bm5kypssIbAYbQVbvAiA+Vy0u+gq7uv4fWhb6ItE/TeFT8/9BzXYXLlW45xk95w=="
+          "sig": "MEUCIQDCRqwdrSj94sS9ChOngYlcYZJWqvsjJnvLVHI/ijEV4QIgQGshpJyANtoLDVtCLXJ9vpGxyhqxDZfK1ylsHPknqWc="
         },
         {
           "name": "stream",
           "path": "providers/movies4u/stream.js",
           "sha256": "09e2e682b0c735023fb3c55bbc7f8721d9d21eee6fbdd3a6fc17c1934572e6f1",
-          "sig": "MEQCIAOwepdhvTXF6WPlBrwFpljQ7zzC2dbC9QRLrFA5I+OQAiAUl8L79NidGEfUCgmt+7BfrPgL6uH+8gyvR0FhgjTKhw=="
+          "sig": "MEYCIQCeqFwt/6eq1PSvj2QKLfBYgCfxM933Dq/L3CjMudv9TQIhANG8PD/+wHYa9psHXzg3BR5yJauaUkMyBTuvkuH0W7lQ"
         },
         {
           "name": "settings",
           "path": "providers/movies4u/settings.js",
           "sha256": "faf31065451d29ed95cdf73c7ed7de2b062de54ba492e9277c53faae70281c01",
-          "sig": "MEUCID96vwiCNqWlC44s/IFD3DG05gVAL8+VpiUOLn3xgyV2AiEAiLaBWyZUoVi2uCh33s4rv7SJjBq1Dys7ZluHEHLyqb4="
+          "sig": "MEQCIAdGcEBSrEMhLBsRnNJdDJKM0rmX9GXAqG+0oKXx6wRJAiBexSKycJiooEmve1NH+HxyPf2b38WlZVc+jaY1//+KjA=="
         }
       ],
       "vendor": {
         "path": "vendor/cheerio.js",
         "sha256": "217a9808fbea39317d10abd25f106eed4df7ff0cef442c0d5f11b48c132ad510",
-        "sig": "MEUCIQCyezk5yaOugehKflSDFuAy1q0GlmSs+5yNV6DtACbikwIgPowqS3fOCw+R03PnX6cUfpFoogaVQ0qykEicxo/V63o="
+        "sig": "MEQCIDGuamk5m3/xmrVw6OfYCy/Z+NkBn9FLLsk3Hp9aHYfQAiBCb/jrNNyyez0QVvnHq63dHToSfk39mbW5lLK+MtGT7Q=="
       }
     }
   ]

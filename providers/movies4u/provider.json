@@ -1,7 +1,7 @@
 {
   "id": "movies4u",
   "name": "Movies4U",
-  "version": "1.35",
+  "version": "1.36",
   "minAppVersion": 28,
   "icon": "https://cdn.jsdelivr.net/gh/mdsamir20016-ui/DD-Extension@main/assets/movies4u.png",
   "hasSettings": true,

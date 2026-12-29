@@ -30,27 +30,27 @@
   },
   "movies4u": {},
   "providers/movies4u/catalog.js": {
-    "hash": "d56e9630bf3d1d4139b0bcb4b58af50c83a30b4d35719c33e697e31fa52f0d74",
-    "version": "1.35"
+    "hash": "7d971fb93f3b5f1b226ba83a1fa3cbfcb99ce0e54ddd24c8ba2419ce0d70df45",
+    "version": "1.36"
   },
   "providers/movies4u/posts.js": {
-    "hash": "6fbba9a897604729ff9bb97233b192f23a924883e83ca8b52f0f535fa5696bd9",
-    "version": "1.35"
+    "hash": "70eece790ca22c6e9bb71171ccd5804738fd12dd88dc3ceee8489b063fd12332",
+    "version": "1.36"
   },
   "providers/movies4u/meta.js": {
-    "hash": "537d44445ba8897b0bf81aeeafb90d59222d4eb78f536f00415554757b653da2",
-    "version": "1.35"
+    "hash": "50b956f6021c10cdfc070d5c1fdd7a5177cc393e83a7a4a570de320f8abf396d",
+    "version": "1.36"
   },
   "providers/movies4u/episodes.js": {
     "hash": "a0bd161a680746a388dd7bf97f7d8755a76e9cb19be204d036100de3c8cfb9cc",
-    "version": "1.35"
+    "version": "1.36"
   },
   "providers/movies4u/stream.js": {
     "hash": "09e2e682b0c735023fb3c55bbc7f8721d9d21eee6fbdd3a6fc17c1934572e6f1",
-    "version": "1.35"
+    "version": "1.36"
   },
   "providers/movies4u/settings.js": {
     "hash": "faf31065451d29ed95cdf73c7ed7de2b062de54ba492e9277c53faae70281c01",
-    "version": "1.35"
+    "version": "1.36"
   }
 }
