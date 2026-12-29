@@ -20,6 +20,13 @@ import vm from 'node:vm';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const STATE_FILE = path.join(ROOT, '.build-state.json');
 const REPO_FILE = path.join(ROOT, 'repo.json');
+const HEALTH_FILE = path.join(ROOT, 'health.json');
+
+// tests/test-providers.js প্রতিদিন যে ফল লিখে যায় — অ্যাপ repo.json থেকে
+// সেটাই পড়ে "Working / Failed / শেষ কবে চেক" দেখায় (নিজে টেস্ট না চালিয়েও)।
+const health = fs.existsSync(HEALTH_FILE)
+  ? JSON.parse(fs.readFileSync(HEALTH_FILE, 'utf8'))
+  : { providers: {} };
 
 const state = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) : {};
 const fileHash = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
@@ -115,8 +122,22 @@ for (const id of ids) {
     author: meta.author || '',
     modules,
     vendor: { path: vendorRel, sha256: fileHash(vendorAbs), sig: sign(vendorAbs) },
+    // CI টেস্টের সর্বশেষ ফল (অ্যাপের Provider Manager এ ব্যাজ হিসেবে দেখায়)
+    test: (() => {
+      const h = (health.providers || {})[meta.id];
+      if (!h) return null;
+      return {
+        status: h.status,
+        checkedAt: h.checkedAt,
+        durationMs: h.durationMs,
+        failedStage: h.failedStage || null,
+        note: h.degradedNote || null,
+      };
+    })(),
   });
-  console.log(`OK  ${meta.id} v${meta.version}  (${modules.length} modules)`);
+  const h = (health.providers || {})[meta.id];
+  const badge = h ? { working: '✅', degraded: '⚠️', failed: '❌' }[h.status] || '?' : '·';
+  console.log(`OK  ${meta.id} v${meta.version}  (${modules.length} modules)  test:${badge} ${h ? h.status : 'অচেক'}`);
 }
 
 if (errors.length) {
