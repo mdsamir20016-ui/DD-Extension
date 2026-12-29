@@ -1,0 +1,19 @@
+{
+  "id": "movies4u",
+  "name": "Movies4U",
+  "version": "1.35",
+  "minAppVersion": 28,
+  "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movies4u.png",
+  "hasSettings": true,
+  "lang": "en",
+  "type": "movie,series",
+  "author": "Zenda-Cross (vega-providers) via DD-Extension",
+  "modules": [
+    "catalog",
+    "posts",
+    "meta",
+    "episodes",
+    "stream",
+    "settings"
+  ]
+}
