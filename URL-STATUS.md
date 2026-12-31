@@ -1,7 +1,7 @@
 <!-- CI নিজে লেখে: .github/scripts/url-checker.js -->
 # URL status
 
-শেষ চেক: 2026-12-30T00:27:00.138Z
+শেষ চেক: 2026-12-31T00:27:21.923Z
 
 | Provider | URL | অবস্থা |
 |---|---|---|
