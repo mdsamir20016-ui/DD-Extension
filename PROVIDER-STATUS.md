@@ -10,7 +10,7 @@
 | | Provider | Version | Status | Stages | Time | Last check |
 |---|---|---|---|---|---|---|
 | ✅ | **MovieBox** | 2.18 | working | runtime → settings → catalog → posts → search → meta → episodes → streams | 4.1s | 2026-12-29 19:39 UTC |
-| ✅ | **Movies4U** | 1.36 | working | runtime → settings → catalog → posts → search → meta → streams | 4.9s | 2026-12-30 00:39 UTC |
+| ✅ | **Movies4U** | 1.36 | working | runtime → settings → catalog → posts → search → meta → streams | 4.5s | 2026-12-31 00:38 UTC |
 
 ### Status মানে কী
 
@@ -20,4 +20,4 @@
 | ⚠️ degraded | ব্রাউজ/মেটা ঠিক, সার্চ বা প্লেব্যাক আংশিক | যেটা ভাঙা সেটায় বিল্ট-ইন ক্লায়েন্ট ফলব্যাক |
 | ❌ failed | কোনো ধাপেই কাজ করছে না | বিল্ট-ইন ক্লায়েন্ট (এক্সটেনশন নিষ্ক্রিয়) |
 
-সর্বশেষ আপডেট: 2026-12-30T00:40:06.154Z
+সর্বশেষ আপডেট: 2026-12-31T00:38:39.217Z

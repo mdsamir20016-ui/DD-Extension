@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T00:40:06.148Z",
+  "generatedAt": "2026-12-31T00:38:39.209Z",
   "providers": {
     "moviebox": {
       "id": "moviebox",
@@ -118,8 +118,8 @@
       "name": "Movies4U",
       "version": "1.36",
       "status": "working",
-      "checkedAt": "2026-12-30T00:39:42.151Z",
-      "durationMs": 4900,
+      "checkedAt": "2026-12-31T00:38:05.690Z",
+      "durationMs": 4486,
       "failedStage": null,
       "error": null,
       "errorKind": null,
@@ -129,13 +129,13 @@
         {
           "name": "runtime",
           "ok": true,
-          "ms": 29,
+          "ms": 26,
           "detail": "6 মডিউল"
         },
         {
           "name": "settings",
           "ok": true,
-          "ms": 1,
+          "ms": 0,
           "attempts": 1,
           "detail": "3 আইটেম"
         },
@@ -149,28 +149,28 @@
         {
           "name": "posts",
           "ok": true,
-          "ms": 1270,
+          "ms": 1116,
           "attempts": 1,
           "detail": "31 পোস্ট (31 বৈধ)"
         },
         {
           "name": "search",
           "ok": true,
-          "ms": 762,
+          "ms": 680,
           "attempts": 1,
           "detail": "11 ফলাফল"
         },
         {
           "name": "meta",
           "ok": true,
-          "ms": 270,
+          "ms": 245,
           "attempts": 1,
           "detail": "\"King\" · 5 direct · 0 season"
         },
         {
           "name": "streams",
           "ok": true,
-          "ms": 2566,
+          "ms": 2416,
           "attempts": 1,
           "detail": "2 স্ট্রিম (—)"
         }
