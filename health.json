@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T00:38:39.209Z",
+  "generatedAt": "2027-01-01T00:43:15.803Z",
   "providers": {
     "moviebox": {
       "id": "moviebox",
@@ -117,19 +117,19 @@
       "id": "movies4u",
       "name": "Movies4U",
       "version": "1.36",
-      "status": "working",
-      "checkedAt": "2026-12-31T00:38:05.690Z",
-      "durationMs": 4486,
-      "failedStage": null,
-      "error": null,
-      "errorKind": null,
-      "degradedNote": null,
+      "status": "degraded",
+      "checkedAt": "2027-01-01T00:42:52.437Z",
+      "durationMs": 4707,
+      "failedStage": "streams",
+      "error": "Movies4u stream failed: HubCloud extract https://vcloud.my/f5nkb8axkscjuxa failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+      "errorKind": "blocked",
+      "degradedNote": "WAF/Cloudflare চ্যালেঞ্জ — অ্যাপে openWebView দিয়ে সমাধান হয়",
       "warnings": [],
       "stages": [
         {
           "name": "runtime",
           "ok": true,
-          "ms": 26,
+          "ms": 28,
           "detail": "6 মডিউল"
         },
         {
@@ -149,30 +149,53 @@
         {
           "name": "posts",
           "ok": true,
-          "ms": 1116,
+          "ms": 1183,
           "attempts": 1,
           "detail": "31 পোস্ট (31 বৈধ)"
         },
         {
           "name": "search",
           "ok": true,
-          "ms": 680,
+          "ms": 772,
           "attempts": 1,
           "detail": "11 ফলাফল"
         },
         {
           "name": "meta",
           "ok": true,
-          "ms": 245,
+          "ms": 279,
           "attempts": 1,
           "detail": "\"King\" · 5 direct · 0 season"
         },
         {
           "name": "streams",
-          "ok": true,
-          "ms": 2416,
+          "ok": false,
+          "ms": 1179,
           "attempts": 1,
-          "detail": "2 স্ট্রিম (—)"
+          "detail": "Movies4u stream failed: HubCloud extract https://vcloud.my/boetcdtqwvqdqeq failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+          "issues": [
+            "Movies4u stream failed: HubCloud extract https://vcloud.my/boetcdtqwvqdqeq failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই"
+          ]
+        },
+        {
+          "name": "streams#2",
+          "ok": false,
+          "ms": 328,
+          "attempts": 1,
+          "detail": "Movies4u stream failed: HubCloud extract https://vcloud.my/d8smnd8ixmxmmfj failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+          "issues": [
+            "Movies4u stream failed: HubCloud extract https://vcloud.my/d8smnd8ixmxmmfj failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই"
+          ]
+        },
+        {
+          "name": "streams#3",
+          "ok": false,
+          "ms": 935,
+          "attempts": 1,
+          "detail": "Movies4u stream failed: HubCloud extract https://vcloud.my/f5nkb8axkscjuxa failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই",
+          "issues": [
+            "Movies4u stream failed: HubCloud extract https://vcloud.my/f5nkb8axkscjuxa failed: openWebView: টেস্ট এনভায়রনমেন্টে সাপোর্ট নেই"
+          ]
         }
       ],
       "samples": {
@@ -184,28 +207,12 @@
         "meta": {
           "title": "King",
           "type": "movie"
-        },
-        "playback": {
-          "type": "movie",
-          "episode": "Download Now"
-        },
-        "streams": [
-          {
-            "server": "CF Worker",
-            "type": "mkv",
-            "quality": ""
-          },
-          {
-            "server": "Pixeldrain",
-            "type": "mkv",
-            "quality": ""
-          }
-        ]
+        }
       },
       "hosts": {
         "movies4u.fan": 3,
-        "mdrive.mom": 1,
-        "vcloud.my": 2
+        "mdrive.mom": 3,
+        "vcloud.my": 3
       }
     }
   }
